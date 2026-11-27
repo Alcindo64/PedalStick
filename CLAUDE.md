@@ -110,6 +110,7 @@ different report ID/length.
   (and cleans up the old Linemaster Footswitch install). `packaging\make-package.ps1` builds `dist\PedalStick.zip`
   with the exe, `docs\how-to.html`, `packaging\pedalstick.sample.json` (one footswitch, no serials) and the installer.
   The how-to is also published as a claude.ai artifact; republish it after editing `docs\how-to.html`.
+  `.github/workflows/pages.yml` publishes it to https://alcindo64.github.io/PedalStick/ on every push that changes `docs/`.
 
 ## Conventions
 - Keep it a single small executable; avoid heavy dependencies.

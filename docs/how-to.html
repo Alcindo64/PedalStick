@@ -1,0 +1,371 @@
+<title>PedalStick Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single-column equipment manual with a sticky contents rail on wide screens; parameter tables read like a spec sheet. */
+:root {
+  --bg: #f3f5f6;
+  --panel: #ffffff;
+  --fg: #1b2328;
+  --muted: #5a6870;
+  --rule: #d5dcdf;
+  --accent: #1f7a45;        /* the tray icon's "sending keys" green, deepened for text */
+  --accent-soft: #e1f1e7;
+  --key-bg: #eef1f3;
+  --key-edge: #b7c1c6;
+  --warn: #8a5a00;
+  --warn-soft: #fbf1dc;
+  --c1: #7d8b93; --c2: #1f7a45; --c3: #2f5f9e;
+  --f-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", Consolas, "Cascadia Mono", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171a; --panel: #192024; --fg: #e3e9ec; --muted: #9aa8af; --rule: #2c363b;
+  --accent: #5fd08a; --accent-soft: #1b3326; --key-bg: #232c31; --key-edge: #3b474d;
+  --warn: #f0c060; --warn-soft: #33290f; --c1: #7f8d95; --c2: #5fd08a; --c3: #78a8ec; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12171a; --panel: #192024; --fg: #e3e9ec; --muted: #9aa8af; --rule: #2c363b;
+  --accent: #5fd08a; --accent-soft: #1b3326; --key-bg: #232c31; --key-edge: #3b474d;
+  --warn: #f0c060; --warn-soft: #33290f; --c1: #7f8d95; --c2: #5fd08a; --c3: #78a8ec; color-scheme: dark; }
+
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } nav.toc { position: static !important; } }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14px; }
+nav.toc .label { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+nav.toc ol { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 2px; counter-reset: s; }
+nav.toc a { color: var(--fg); text-decoration: none; display: block; padding: 3px 0 3px 10px; border-left: 2px solid var(--rule); }
+nav.toc a:hover, nav.toc a:focus-visible { border-left-color: var(--accent); color: var(--accent); outline: none; }
+nav.toc a.main { font-weight: 600; }
+main { min-width: 0; max-width: 72ch; }
+header.top { border-bottom: 2px solid var(--fg); padding-bottom: 20px; margin-bottom: 8px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 800; margin: 6px 0 10px; letter-spacing: -.01em; }
+h2 { font-size: 1.55rem; font-weight: 700; margin: 56px 0 12px; padding-top: 14px; border-top: 1px solid var(--rule); }
+h2 .sec { font-family: var(--f-mono); font-weight: 500; font-size: .8rem; color: var(--accent); display: block; letter-spacing: .08em; margin-bottom: 4px; }
+h3 { font-size: 1.12rem; font-weight: 700; margin: 32px 0 8px; }
+p, li { max-width: 68ch; }
+a { color: var(--accent); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; }
+code, .mono { font-family: var(--f-mono); font-size: .9em; }
+kbd { font-family: var(--f-mono); font-size: .85em; background: var(--key-bg); border: 1px solid var(--key-edge); border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+.ui { font-weight: 600; white-space: nowrap; }
+ol.steps { padding-left: 1.4em; display: grid; gap: 8px; }
+ol.steps li::marker { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.note, .warn { border-radius: 6px; padding: 12px 16px; margin: 18px 0; }
+.note { background: var(--accent-soft); }
+.warn { background: var(--warn-soft); }
+.note strong, .warn strong { display: block; font-family: var(--f-display); margin-bottom: 2px; }
+.warn strong { color: var(--warn); }
+.tbl { overflow-x: auto; margin: 14px 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--f-mono); font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; margin: 18px 0; }
+@media (max-width: 560px) { .stick { grid-template-columns: minmax(0, 1fr); } }
+.stick svg { width: 100%; max-width: 320px; height: auto; }
+dl.axes { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 15px; }
+dl.axes dt { font-family: var(--f-mono); font-weight: 500; color: var(--accent); }
+dl.axes dd { margin: 0; }
+figure { margin: 20px 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--sw); }
+.formula { font-family: var(--f-mono); font-size: 14px; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; overflow-x: auto; white-space: nowrap; }
+.recipes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin: 16px 0; }
+@media (max-width: 640px) { .recipes { grid-template-columns: minmax(0, 1fr); } }
+.recipe { border: 1px solid var(--rule); border-top: 3px solid var(--accent); background: var(--panel); border-radius: 4px; padding: 14px 16px; min-width: 0; }
+.recipe h4 { font-family: var(--f-display); margin: 0 0 6px; font-size: 1rem; }
+.recipe ul { padding-left: 1.1em; margin: 6px 0 0; font-size: 14.5px; }
+.paths td:first-child { white-space: nowrap; }
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="label">Contents</div>
+  <ol>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#tour">The window</a></li>
+    <li><a href="#profiles">Profiles</a></li>
+    <li><a href="#pedals">Footswitches</a></li>
+    <li><a class="main" href="#logitech">Logitech Extreme 3D</a></li>
+    <li><a class="main" href="#mouse">Stick as mouse</a></li>
+    <li><a href="#competition">Competition Pro</a></li>
+    <li><a href="#settings">Settings &amp; tray</a></li>
+    <li><a href="#keys">Key names</a></li>
+    <li><a href="#files">Files &amp; troubleshooting</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <div class="eyebrow">PedalStick · user guide</div>
+  <h1>Pedals and joysticks as keyboard and mouse</h1>
+  <p class="lede">PedalStick reads Linemaster USB footswitches and your game controllers, and turns them into ordinary key presses and mouse movement. World of Warcraft and other games then see a normal keyboard and mouse.</p>
+</header>
+
+<h2 id="install"><span class="sec">§1</span>Install</h2>
+<p>The package folder holds these files:</p>
+<div class="tbl"><table>
+  <tr><th>File</th><th>What it is</th></tr>
+  <tr><td class="mono">pedalstick.exe</td><td>The app. One file, nothing else to install.</td></tr>
+  <tr><td class="mono">How-to.html</td><td>This guide.</td></tr>
+  <tr><td class="mono">pedalstick.sample.json</td><td>A working configuration: a World of Warcraft profile for one footswitch, the Competition Pro and the Logitech.</td></tr>
+  <tr><td class="mono">Install.ps1</td><td>Copies everything into place and adds a Start menu shortcut.</td></tr>
+  <tr><td class="mono">LICENSE</td><td>The MIT licence: free to use, change and share.</td></tr>
+</table></div>
+<ol class="steps">
+  <li>Right-click <span class="mono">Install.ps1</span> and choose <span class="ui">Run with PowerShell</span>. If Windows blocks it, open PowerShell in the folder and run<br><code>powershell -ExecutionPolicy Bypass -File .\Install.ps1</code></li>
+  <li>The script stops the app if it is running, copies <span class="mono">pedalstick.exe</span> and this guide to <span class="mono">%LOCALAPPDATA%\Programs\PedalStick</span>, and copies the sample config to <span class="mono">%APPDATA%\PedalStick\pedalstick.json</span>, which is where the app looks for it.</li>
+  <li>An existing config is never lost. It is renamed to <span class="mono">pedalstick.backup-<em>date</em>.json</span> first. Add <code>-KeepConfig</code> to leave your current config untouched.</li>
+  <li>Add <code>-Autostart</code> to start the app with Windows (minimized to the tray). You can also switch this on later in <span class="ui">Settings</span>.</li>
+  <li>Start <span class="ui">PedalStick</span> from the Start menu.</li>
+</ol>
+<div class="note"><strong>Upgrading from Linemaster Footswitch</strong>PedalStick is the new name of the Linemaster Footswitch app. The installer stops and removes the old copy, its Start menu shortcut and its start-with-Windows entry, and carries your old settings over. The old settings folder is kept as a backup.</div>
+<div class="note"><strong>Only one copy runs at a time</strong>Two copies would send every press twice. Starting it again brings the running window to the front.</div>
+
+<h2 id="tour"><span class="sec">§2</span>The window</h2>
+<p>The bar at the top shows whether the footswitches and joysticks are connected, a live light for each pedal, and the <span class="ui">Send keys</span> switch. Nothing is sent to other programs while <span class="ui">Send keys</span> is off, so you can test mappings safely.</p>
+<div class="tbl"><table>
+  <tr><th>Tab</th><th>Use it to</th></tr>
+  <tr><td class="ui">Monitor</td><td>See the raw footswitch data, which bits change when you press a pedal, and a change log.</td></tr>
+  <tr><td class="ui">Footswitch</td><td>Give each pedal its keys.</td></tr>
+  <tr><td class="ui">Joysticks</td><td>See live stick positions and buttons, map buttons and directions to keys, and map stick axes to mouse movement.</td></tr>
+  <tr><td class="ui">Settings</td><td>Startup, tray and autostart options.</td></tr>
+</table></div>
+<p>Changes on the Footswitch and Joysticks tabs take effect when you press <span class="ui">Save</span> in the bottom bar. <span class="ui">Revert</span> throws away unsaved edits.</p>
+
+<h2 id="profiles"><span class="sec">§3</span>Profiles</h2>
+<p>A profile is a complete set of pedal, joystick and mouse mappings. The profile bar at the top of the config tabs lets you pick one, and offers <span class="ui">➕ New</span>, <span class="ui">Rename</span> and <span class="ui">Delete</span>.</p>
+<ul>
+  <li><span class="ui">World of Warcraft (ready-made)</span> creates the standard WoW layout for both sticks. A good starting point.</li>
+  <li><span class="ui">Copy of this profile</span> duplicates the current one, so you can experiment without losing it.</li>
+  <li><span class="ui">Empty</span> keeps your pedals and starts the joysticks from scratch.</li>
+</ul>
+<p>You can also switch profile from the tray icon's right-click menu. The choice is saved immediately.</p>
+
+<h2 id="pedals"><span class="sec">§4</span>Footswitches</h2>
+<p>The sample config has one footswitch with two pedals: one walks forward (<kbd>W</kbd>), the other walks back (<kbd>S</kbd>). If they come out the wrong way round, swap the keys. Its pedals are set to <span class="ui">Any</span> unit, so they work with whichever footswitch you plug in.</p>
+<p>You can connect more than one footswitch. Each unit has its own serial number, so each can do different things: add pedals for the second unit and Learn them.</p>
+<ol class="steps">
+  <li>Open <span class="ui">Footswitch</span>. Click <span class="ui">➕ Add pedal</span> for a new row, or use an existing one.</li>
+  <li>Click <span class="ui">Learn</span> and press the pedal. The app records which unit and which pin it was.</li>
+  <li>Type the key in <span class="ui">Keys</span>, for example <code>w</code> or <code>f13</code>, and tick Ctrl, Alt or Shift for a combination.</li>
+  <li>Press <span class="ui">Save</span>.</li>
+</ol>
+<p>A pedal whose unit is set to <span class="ui">Any</span> reacts to every connected footswitch. Learn ties it to one.</p>
+
+<h2 id="logitech"><span class="sec">§5</span>Logitech Extreme 3D</h2>
+<p>The Extreme 3D Pro is an <strong>analogue</strong> stick: it reports exactly how far it is pushed. That is what makes smooth mouse control possible. Plug it in and open <span class="ui">Joysticks</span>. It appears as <span class="mono">Logitech Extreme 3D (046D:C215)</span>, with a live bar for each axis and a row of button lights. If it doesn't show up, click <span class="ui">Rescan</span>.</p>
+
+<div class="stick">
+  <svg viewBox="0 0 320 240" role="img" aria-label="Logitech Extreme 3D axes: X left and right, Y forward and back, R twist, Z throttle">
+    <g fill="none" stroke="var(--muted)" stroke-width="2">
+      <ellipse cx="140" cy="205" rx="95" ry="22" fill="var(--panel)"/>
+      <path d="M128 196 L124 92 Q140 70 156 92 L152 196 Z" fill="var(--key-bg)"/>
+      <rect x="225" y="170" width="60" height="22" rx="6" fill="var(--key-bg)"/>
+    </g>
+    <circle cx="140" cy="78" r="8" fill="var(--accent)"/>
+    <g stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M70 120 H105 M210 120 H175"/><path d="M76 114 L70 120 L76 126 M204 114 L210 120 L204 126"/>
+      <path d="M140 40 V58"/><path d="M134 46 L140 40 L146 46"/>
+      <path d="M108 150 Q140 170 172 150"/><path d="M166 146 L172 150 L166 156"/>
+      <path d="M255 160 V140"/><path d="M249 146 L255 140 L261 146"/>
+    </g>
+    <g font-family="var(--f-mono)" font-size="13" fill="var(--fg)">
+      <text x="30" y="124">X−</text><text x="216" y="124">X+</text>
+      <text x="150" y="44">Y− (push)</text>
+      <text x="112" y="182">R twist</text>
+      <text x="236" y="132">Z</text>
+    </g>
+    <text x="140" y="64" font-family="var(--f-mono)" font-size="11" fill="var(--muted)" text-anchor="middle">hat</text>
+  </svg>
+  <dl class="axes">
+    <dt>X</dt><dd>Stick left (X−) and right (X+).</dd>
+    <dt>Y</dt><dd>Stick pushed away (Y−) and pulled back (Y+).</dd>
+    <dt>R</dt><dd>Twist the handle left (R−) or right (R+).</dd>
+    <dt>Z</dt><dd>The throttle lever on the base.</dd>
+    <dt>Hat</dt><dd>The 4-way switch on top of the stick.</dd>
+    <dt>1–12</dt><dd>Buttons. 1 is the trigger, 2 the thumb button; the numbers are printed on the stick.</dd>
+  </dl>
+</div>
+
+<h3>Buttons and directions to keys</h3>
+<p>The upper table on the Joysticks tab, <span class="ui">Buttons &amp; directions → keys</span>, holds one row per mapping. A key is held down for as long as the button is held.</p>
+<ol class="steps">
+  <li>Click <span class="ui">➕ Add</span> under the table.</li>
+  <li>Click <span class="ui">Learn</span> on the new row, then press the button, push the hat or move the stick. The row fills in <span class="ui">Joystick</span> and <span class="ui">Input</span> by itself.</li>
+  <li>Type the key in <span class="ui">Keys / mouse</span>. Mouse buttons and the wheel work too: <code>mouse1</code>, <code>mouse2</code>, <code>wheelup</code>.</li>
+  <li>For a stick direction, the <span class="ui">past</span> number sets how far it must be pushed (0.5 = halfway).</li>
+  <li>Press <span class="ui">Save</span>.</li>
+</ol>
+<p>The ready-made WoW profile sets the Logitech up like this:</p>
+<div class="tbl"><table>
+  <tr><th>Input</th><th>Sends</th><th>In WoW</th></tr>
+  <tr><td>Button 1 (trigger)</td><td><kbd>mouse1</kbd></td><td>Left click: select, loot, interact</td></tr>
+  <tr><td>Button 2 (thumb)</td><td><kbd>mouse2</kbd></td><td>Right mouse held: mouselook and steer</td></tr>
+  <tr><td>Buttons 3–12</td><td><kbd>1</kbd> … <kbd>9</kbd> <kbd>0</kbd></td><td>Action bar slots 1–10</td></tr>
+  <tr><td>Hat left / right</td><td><kbd>-</kbd> <kbd>=</kbd></td><td>Action bar slots 11 and 12</td></tr>
+  <tr><td>Hat up / down</td><td><kbd>wheelup</kbd> <kbd>wheeldown</kbd></td><td>Camera zoom</td></tr>
+  <tr><td>Stick X / Y</td><td>mouse movement</td><td>See <a href="#mouse">§6</a></td></tr>
+</table></div>
+<p>The sample config does it differently: stick X/Y walks with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, and twisting sends <kbd>Q</kbd> / <kbd>E</kbd> to turn. Both work. Pick one of the recipes in §6 so the stick doesn't do two things at once.</p>
+
+<h2 id="mouse"><span class="sec">§6</span>Using the stick as a mouse</h2>
+<p>The lower table, <span class="ui">Stick → mouse movement</span>, turns an axis into pointer movement. The further the stick is from centre, the faster the pointer moves. Each row handles one axis, so a full mouse takes two rows: X for left/right and Y for up/down.</p>
+
+<h3>Quick setup</h3>
+<ol class="steps">
+  <li>On the Joysticks tab, click <span class="ui">➕ Logitech Extreme 3D: analogue → mouse</span>. This adds both rows with settings tuned for this stick.</li>
+  <li>Switch <span class="ui">Send keys</span> on and move the stick. The pointer should follow on the desktop, and the light at the start of each row glows while it moves.</li>
+  <li>Tune the numbers below until it feels right, then press <span class="ui">Save</span>.</li>
+</ol>
+<p>To build a row by hand: <span class="ui">➕ Add</span>, then <span class="ui">Learn</span> and move the stick in the direction you want. The axis is filled in for you. Then set <span class="ui">Moves</span> to <span class="ui">left/right</span> or <span class="ui">up/down</span>.</p>
+
+<h3>What each column does</h3>
+<div class="tbl"><table>
+  <tr><th>Column</th><th>Preset</th><th>Effect</th></tr>
+  <tr><td class="ui">Axis</td><td class="num">X / Y</td><td>Which stick axis drives this row. R (twist) or Z (throttle) work too.</td></tr>
+  <tr><td class="ui">Moves</td><td class="num">left/right, up/down</td><td>Which way the pointer moves.</td></tr>
+  <tr><td class="ui">Invert</td><td class="num">off</td><td>Reverses the direction. Tick it on the Y row if you want flight-style controls, where pushing forward looks down.</td></tr>
+  <tr><td class="ui">Speed</td><td class="num">1200 px/s</td><td>Pointer speed with the stick pushed all the way. Lower it for precise aiming, raise it for fast turning.</td></tr>
+  <tr><td class="ui">Dead zone</td><td class="num">0.12</td><td>How much movement around the centre is ignored, from 0 to 1. If the pointer creeps while you aren't touching the stick, raise it a little (0.15–0.2).</td></tr>
+  <tr><td class="ui">Curve</td><td class="num">1.6</td><td>1 = speed rises evenly. Higher values keep small movements slow for fine control and still reach full speed at the edge.</td></tr>
+  <tr><td class="ui">Ramp</td><td class="num">0 s</td><td>Time to build up to full speed. Keep 0 for the Logitech. It is meant for on/off sticks like the Competition Pro.</td></tr>
+  <tr><td class="ui">Only while held</td><td class="num">off</td><td>Tick it and pick a button: the stick moves the pointer only while that button is held.</td></tr>
+</table></div>
+
+<figure class="chart">
+  <div id="curve"></div>
+  <div class="legend">
+    <span style="--sw: var(--c1)">Curve 1.0 (linear)</span>
+    <span style="--sw: var(--c2)">Curve 1.6 (preset)</span>
+    <span style="--sw: var(--c3)">Curve 2.5</span>
+  </div>
+  <figcaption>Pointer speed against stick deflection, with Speed 1200 px/s and Dead zone 0.12. Inside the dead zone nothing moves; a higher curve stays slow longer and catches up at the edge.</figcaption>
+</figure>
+<p>The exact rule the app uses:</p>
+<div class="formula">speed = ((|position| − dead zone) ÷ (1 − dead zone))<sup>curve</sup> × Speed</div>
+
+<h3>Two ways to set it up for WoW</h3>
+<div class="recipes">
+  <div class="recipe">
+    <h4>A · Stick is the mouse</h4>
+    <p style="margin:0;font-size:14.5px">Walk with the footswitches, aim and steer with the stick.</p>
+    <ul>
+      <li>Remove the stick X/Y rows from the keys table (the ✖ at the end of each row).</li>
+      <li>Add <span class="ui">analogue → mouse</span>.</li>
+      <li>Button 2 → <kbd>mouse2</kbd>. Hold it to mouselook; the stick then turns your character.</li>
+      <li>Optional: tick <span class="ui">Only while held</span> with Button 2 on both mouse rows, so a bumped stick never moves the pointer over your UI.</li>
+    </ul>
+  </div>
+  <div class="recipe">
+    <h4>B · Stick walks, twist steers</h4>
+    <p style="margin:0;font-size:14.5px">Keep stick X/Y on W A S D, and use the twist as the mouse.</p>
+    <ul>
+      <li>Remove the R (twist) → Q/E rows from the keys table.</li>
+      <li>Add one mouse row: <span class="ui">Axis</span> R, <span class="ui">Moves</span> left/right.</li>
+      <li>Optional: a second row with Z (throttle) → up/down for looking up and down.</li>
+      <li>Hold Button 2 (<kbd>mouse2</kbd>) while twisting to turn the character, not only the camera.</li>
+    </ul>
+  </div>
+</div>
+<div class="warn"><strong>One input, one job</strong>If an axis appears in both tables, pushing the stick presses the key and moves the mouse at the same time. Remove one of the two rows.</div>
+<div class="note"><strong>Play fair</strong>WoW expects one game action per physical press. Keep to plain key mappings: no macros, no auto-repeat.</div>
+
+<h2 id="competition"><span class="sec">§7</span>Speedlink Competition Pro</h2>
+<p>The Competition Pro is <strong>digital</strong>: each direction is simply on or off. That makes it a natural movement pad.</p>
+<ul>
+  <li><span class="ui">➕ Competition Pro: stick → W Q S E</span> maps forward <kbd>W</kbd>, back <kbd>S</kbd>, turn left <kbd>Q</kbd>, turn right <kbd>E</kbd>. In WoW Forever, <kbd>A</kbd> and <kbd>D</kbd> strafe and <kbd>Q</kbd>/<kbd>E</kbd> turn, so this is not WASD.</li>
+  <li>The sample config sends <kbd>space</kbd> (jump) on button 1 and <kbd>`</kbd> on button 2.</li>
+  <li>To use it as a mouse, pick <span class="ui">digital → mouse</span>. It starts slowly and speeds up over the <span class="ui">Ramp</span> time (0.8 s) the longer you hold a direction.</li>
+</ul>
+
+<h2 id="settings"><span class="sec">§8</span>Settings and the tray</h2>
+<ul>
+  <li><span class="ui">Send keys automatically when the program starts</span>: turn on so the app is ready to play right after boot.</li>
+  <li><span class="ui">Close button (X) hides to the tray</span>: the X button keeps it running in the notification area. Quit with <span class="ui">Exit</span> in the tray menu.</li>
+  <li><span class="ui">Start with Windows (minimized)</span>: starts the app in the tray when you sign in.</li>
+</ul>
+<p>Minimizing also hides the window to the tray. The tray icon is green while keys are being sent and grey when not. Left-click it to open the window. Right-click for <span class="ui">Open</span>, <span class="ui">Send keys</span>, the profiles, and <span class="ui">Exit</span>.</p>
+
+<h2 id="keys"><span class="sec">§9</span>Key names</h2>
+<p>Type key names in lower or upper case. Join keys with <code>+</code> for a combination, such as <code>ctrl+shift+p</code>, or use the Ctrl / Alt / Shift tick boxes next to each field.</p>
+<div class="tbl"><table>
+  <tr><th>Kind</th><th>Names</th></tr>
+  <tr><td>Letters, digits</td><td class="mono">a … z, 0 … 9</td></tr>
+  <tr><td>Function keys</td><td class="mono">f1 … f24</td></tr>
+  <tr><td>Common</td><td class="mono">space, enter, tab, esc, backspace, insert, delete, home, end, pageup, pagedown</td></tr>
+  <tr><td>Arrows</td><td class="mono">up, down, left, right</td></tr>
+  <tr><td>Modifiers</td><td class="mono">ctrl, alt, shift, win, lctrl, rctrl, lalt, ralt, lshift, rshift</td></tr>
+  <tr><td>Punctuation</td><td class="mono">- = , . / ; ' [ ] \ `</td></tr>
+  <tr><td>Numpad</td><td class="mono">num0 … num9, numplus, numminus, nummultiply, numdivide, numdot</td></tr>
+  <tr><td>Mouse</td><td class="mono">mouse1 (left), mouse2 (right), mouse3 (middle), mouse4, mouse5, wheelup, wheeldown</td></tr>
+  <tr><td>Media</td><td class="mono">playpause, nexttrack, prevtrack, mute, volumeup, volumedown</td></tr>
+</table></div>
+<p><kbd>f13</kbd>–<kbd>f24</kbd> don't exist on normal keyboards, so they never clash with anything. Bind them in WoW's Key Bindings menu for extra stick buttons.</p>
+
+<h2 id="files"><span class="sec">§10</span>Files and troubleshooting</h2>
+<div class="tbl paths"><table>
+  <tr><th>Location</th><th>Holds</th></tr>
+  <tr><td class="mono">%LOCALAPPDATA%\Programs\PedalStick</td><td>The app and this guide</td></tr>
+  <tr><td class="mono">%APPDATA%\PedalStick\pedalstick.json</td><td>Your profiles and settings</td></tr>
+  <tr><td class="mono">%APPDATA%\PedalStick\crash.log</td><td>Details if the app ever crashes</td></tr>
+</table></div>
+<p>Paste a location into the Explorer address bar to open it. <span class="ui">Open config folder</span> in the bottom bar goes straight to the config.</p>
+<div class="tbl"><table>
+  <tr><th>Problem</th><th>Try</th></tr>
+  <tr><td>Nothing happens in the game</td><td>Check <span class="ui">Send keys</span> is on (green tray icon) and the right profile is active.</td></tr>
+  <tr><td>Pedal does nothing</td><td>Open <span class="ui">Monitor</span> and press it. If a bit changes, Learn the pedal again on the Footswitch tab.</td></tr>
+  <tr><td>Two footswitches do the same thing</td><td>That pedal's unit is set to <span class="ui">Any</span>. Learn it again to tie it to one unit.</td></tr>
+  <tr><td>Joystick missing</td><td>Plug it in, then click <span class="ui">Rescan</span> on the Joysticks tab.</td></tr>
+  <tr><td>Pointer drifts by itself</td><td>Raise <span class="ui">Dead zone</span> on the mouse rows.</td></tr>
+  <tr><td>Pointer too twitchy</td><td>Lower <span class="ui">Speed</span> or raise <span class="ui">Curve</span>.</td></tr>
+  <tr><td>Up and down feel reversed</td><td>Tick <span class="ui">Invert</span> on the Y row.</td></tr>
+  <tr><td>A warning appears under a key field</td><td>The key name isn't known. Check §9.</td></tr>
+</table></div>
+
+<footer>PedalStick v0.1.0 · MIT licence · Footswitch units: Delcom USB HID I/O, USB ID 0FC5:B080.</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  var W = 560, H = 260, L = 56, R = 16, T = 14, B = 40;
+  var pw = W - L - R, ph = H - T - B, dz = 0.12, max = 1200;
+  function x(v) { return L + v * pw; }
+  function y(v) { return T + ph - (v / max) * ph; }
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Speed curves for curve 1.0, 1.6 and 2.5">';
+  s += '<rect x="' + x(0) + '" y="' + T + '" width="' + (x(dz) - x(0)) + '" height="' + ph + '" fill="var(--key-bg)"/>';
+  s += '<text x="' + (x(dz / 2)) + '" y="' + (T + 14) + '" font-size="10" text-anchor="middle" fill="var(--muted)" font-family="var(--f-mono)">dead</text>';
+  [0, 300, 600, 900, 1200].forEach(function (v) {
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--rule)" stroke-width="1"/>';
+    s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" font-size="11" text-anchor="end" fill="var(--muted)" font-family="var(--f-mono)">' + v + '</text>';
+  });
+  [0, 0.25, 0.5, 0.75, 1].forEach(function (v) {
+    s += '<text x="' + x(v) + '" y="' + (H - B + 18) + '" font-size="11" text-anchor="middle" fill="var(--muted)" font-family="var(--f-mono)">' + v + '</text>';
+  });
+  s += '<text x="' + (L + pw / 2) + '" y="' + (H - 4) + '" font-size="11.5" text-anchor="middle" fill="var(--muted)" font-family="var(--f-body)">stick deflection (0 = centre, 1 = fully pushed)</text>';
+  s += '<text x="12" y="' + (T + ph / 2) + '" font-size="11.5" text-anchor="middle" fill="var(--muted)" font-family="var(--f-body)" transform="rotate(-90 12 ' + (T + ph / 2) + ')">px/s</text>';
+  [[1.0, 'var(--c1)'], [1.6, 'var(--c2)'], [2.5, 'var(--c3)']].forEach(function (c) {
+    var pts = [];
+    for (var i = 0; i <= 100; i++) {
+      var v = i / 100, sp = v <= dz ? 0 : Math.pow((v - dz) / (1 - dz), c[0]) * max;
+      pts.push(x(v).toFixed(1) + ',' + y(sp).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + c[1] + '" stroke-width="' + (c[0] === 1.6 ? 3 : 2) + '"/>';
+  });
+  s += '<circle cx="' + x(1) + '" cy="' + y(max) + '" r="4" fill="var(--c2)"/>';
+  s += '</svg>';
+  document.getElementById('curve').innerHTML = s;
+})();
+</script>

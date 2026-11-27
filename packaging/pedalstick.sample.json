@@ -1,0 +1,29 @@
+{
+  "profiles": [
+    {
+      "name": "World of Warcraft",
+      "pedals": [
+        { "name": "forward", "device": null, "byte": 0, "bit": 1, "pressed_value": 0, "keys": "w" },
+        { "name": "back", "device": null, "byte": 0, "bit": 0, "pressed_value": 0, "keys": "s" }
+      ],
+      "joy_keys": [
+        { "name": "jump", "device": "0738:2217", "input": "button", "button": 1, "keys": "space" },
+        { "name": "button 2", "device": "0738:2217", "input": "button", "button": 2, "keys": "`" },
+        { "name": "forward", "device": "0738:2217", "input": "axis", "axis": "y", "positive": false, "threshold": 0.5, "keys": "w" },
+        { "name": "back", "device": "0738:2217", "input": "axis", "axis": "y", "positive": true, "threshold": 0.5, "keys": "s" },
+        { "name": "turn left", "device": "0738:2217", "input": "axis", "axis": "x", "positive": false, "threshold": 0.5, "keys": "q" },
+        { "name": "turn right", "device": "0738:2217", "input": "axis", "axis": "x", "positive": true, "threshold": 0.5, "keys": "e" },
+        { "name": "forward", "device": "046D:C215", "input": "axis", "axis": "y", "positive": false, "threshold": 0.5, "keys": "w" },
+        { "name": "back", "device": "046D:C215", "input": "axis", "axis": "y", "positive": true, "threshold": 0.5, "keys": "s" },
+        { "name": "strafe left", "device": "046D:C215", "input": "axis", "axis": "x", "positive": false, "threshold": 0.5, "keys": "a" },
+        { "name": "strafe right", "device": "046D:C215", "input": "axis", "axis": "x", "positive": true, "threshold": 0.5, "keys": "d" },
+        { "name": "turn left", "device": "046D:C215", "input": "axis", "axis": "r", "positive": false, "threshold": 0.5, "keys": "q" },
+        { "name": "turn right", "device": "046D:C215", "input": "axis", "axis": "r", "positive": true, "threshold": 0.5, "keys": "e" }
+      ],
+      "joy_mouse": []
+    }
+  ],
+  "active": "World of Warcraft",
+  "send_on_startup": true,
+  "close_to_tray": true
+}

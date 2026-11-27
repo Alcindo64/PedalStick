@@ -1,0 +1,6 @@
+/target
+# Build output: rebuild with cargo build --release, then packaging\make-package.ps1
+/dist
+*.zip
+# Personal Claude Code settings (they contain local paths)
+/.claude

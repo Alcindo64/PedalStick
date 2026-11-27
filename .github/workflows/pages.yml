@@ -1,0 +1,44 @@
+# Publishes docs/how-to.html as the project's GitHub Pages site (https://alcindo64.github.io/PedalStick/).
+# docs/how-to.html is written without <html>/<head> (it is also published as a claude.ai artifact),
+# so it is wrapped into a full page here, the same way packaging/make-package.ps1 does for the zip.
+name: Guide on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wrap the guide into a full page
+        run: |
+          mkdir -p _site
+          {
+            printf '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            printf '<meta name="viewport" content="width=device-width, initial-scale=1">\n</head>\n<body>\n'
+            cat docs/how-to.html
+            printf '\n</body>\n</html>\n'
+          } > _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

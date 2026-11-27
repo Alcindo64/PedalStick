@@ -39,7 +39,10 @@ Or run it from a PowerShell window:
 powershell -ExecutionPolicy Bypass -File .\Install.ps1 [-KeepConfig] [-Autostart]
 ```
 The app goes to `%LOCALAPPDATA%\Programs\PedalStick`, the config to `%APPDATA%\PedalStick\pedalstick.json`,
-and a Start menu shortcut is added. Full guide: [docs/how-to.html](docs/how-to.html), also included in the zip.
+and a Start menu shortcut is added.
+
+**User guide:** https://alcindo64.github.io/PedalStick/ (also included in the zip as `How-to.html`).
+Its source is [docs/how-to.html](docs/how-to.html).
 
 ## Build
 1. Install Rust from https://rustup.rs, with the default MSVC toolchain.
